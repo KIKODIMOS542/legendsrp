@@ -1,3 +1,4 @@
+
 [build]
   publish = "netlify-site"
   functions = "netlify/functions"
@@ -5,4 +6,8 @@
 [functions]
   node_bundler = "esbuild"
 
-# Keep the website static. API calls go through the api Netlify Function.
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
